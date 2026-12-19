@@ -43,7 +43,7 @@ export default function WebsiteSetup() {
       JSON.stringify({ theme, font })
     );
 
-    router.push("/dashboard");
+    router.push("/dashboard/bookings");
   };
 
   return (

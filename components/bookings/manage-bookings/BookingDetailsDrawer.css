@@ -233,3 +233,246 @@
     padding: 18px;
   }
 }
+
+
+/* ==================================
+   DECLINE REQUEST MODAL
+================================== */
+
+.decline-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 440px;
+  max-width: calc(100% - 30px);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+
+  background: #fff;
+  border-radius: 15px;
+  padding: 20px;
+
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.18);
+  animation: declineModalIn 0.2s ease;
+}
+
+@keyframes declineModalIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.decline-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.decline-modal-header h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #171717;
+  margin: 0 0 5px;
+}
+
+.decline-modal-header p {
+  font-size: 10px;
+  color: #777;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.decline-modal-close {
+  background: transparent;
+  border: none;
+  font-size: 21px;
+  color: #777;
+  cursor: pointer;
+}
+
+.decline-form-section {
+  margin-bottom: 17px;
+}
+
+.decline-field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  color: #222;
+  margin-bottom: 7px;
+}
+
+.decline-field-label span {
+  color: #999;
+  font-weight: 400;
+}
+
+.decline-reason-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.decline-reason-chip {
+  border: 1px solid #e8e8e8;
+  background: #fff;
+  color: #292929;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.decline-reason-chip.selected {
+  background: #171717;
+  border-color: #171717;
+  color: #fff;
+}
+
+.decline-helper {
+  display: block;
+  font-size: 9px;
+  color: #888;
+  margin: -2px 0 7px;
+}
+
+.decline-message-input {
+  width: 100%;
+  height: 65px;
+  resize: vertical;
+  border: 1px solid #999;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 11px;
+  line-height: 1.5;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.decline-message-input:focus {
+  border-color: #222;
+}
+
+.decline-message-input::placeholder {
+  color: #aaa;
+}
+
+.decline-character-count {
+  text-align: right;
+  font-size: 9px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.decline-booking-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  margin: 13px 0;
+}
+
+.decline-booking-link input {
+  width: 13px;
+  height: 13px;
+  accent-color: #171717;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.decline-checkbox-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.decline-checkbox-content strong {
+  font-size: 10px;
+  font-weight: 600;
+  color: #292929;
+}
+
+.decline-checkbox-content small {
+  font-size: 9px;
+  color: #888;
+}
+
+.decline-refund-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f4f5f7;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 15px 0;
+}
+
+.decline-refund-info span {
+  font-size: 13px;
+  color: #777;
+}
+
+.decline-refund-info p {
+  font-size: 9px;
+  line-height: 1.5;
+  color: #666;
+  margin: 0;
+}
+
+.decline-refund-info strong {
+  color: #222;
+}
+
+.decline-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.decline-modal-actions button {
+  height: 35px;
+  padding: 0 15px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.decline-cancel-button {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  color: #222;
+}
+
+.decline-confirm-button {
+  background: #d84b4b;
+  color: #fff;
+  border: 1px solid #d84b4b;
+}
+
+.decline-confirm-button:hover {
+  background: #bd3939;
+}
+
+@media (max-width: 480px) {
+  .decline-modal {
+    padding: 17px;
+  }
+
+  .decline-reason-chip {
+    font-size: 9px;
+  }
+}

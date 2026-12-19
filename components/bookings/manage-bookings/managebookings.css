@@ -1,4 +1,3 @@
-
 /* =========================================
    MANAGE BOOKINGS DASHBOARD
    Reference-matched layout
@@ -130,7 +129,7 @@
   font-size: 10px;
 }
 
-.booking-stat-card > strong {
+.booking-stat-card>strong {
   display: block;
   margin-top: -25px;
   padding-left: 17px;
@@ -198,7 +197,7 @@
   letter-spacing: 0.2px;
 }
 
-.booking-section-heading > small {
+.booking-section-heading>small {
   color: #9999a1;
   font-size: 7px;
   text-align: right;
@@ -266,7 +265,7 @@
   font-weight: 700;
 }
 
-.customer-info > strong,
+.customer-info>strong,
 .modal-customer strong {
   color: #222222;
   font-size: 9px;
@@ -618,7 +617,7 @@
   white-space: nowrap;
 }
 
-.next-call-top > small {
+.next-call-top>small {
   color: #ccccd0;
   font-size: 7px;
   white-space: nowrap;
@@ -643,7 +642,7 @@
   font-size: 10px;
 }
 
-.next-call-person > div {
+.next-call-person>div {
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -682,7 +681,7 @@
   background: #c9363b;
 }
 
-.next-call-card > p {
+.next-call-card>p {
   margin: 9px 0 0;
   color: #bcbcc4;
   font-size: 7px;
@@ -704,13 +703,13 @@
   background: #ffffff;
 }
 
-.brand-opportunities-card > span {
+.brand-opportunities-card>span {
   flex-shrink: 0;
   color: #555555;
   font-size: 12px;
 }
 
-.brand-opportunities-card > div {
+.brand-opportunities-card>div {
   min-width: 0;
   flex: 1;
 }
@@ -795,7 +794,7 @@
   font-size: 12px;
 }
 
-.modal-customer > div {
+.modal-customer>div {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -813,7 +812,7 @@
   margin: 18px 0;
 }
 
-.modal-detail-list > div {
+.modal-detail-list>div {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -966,7 +965,7 @@
     padding: 5px 0;
   }
 
-  .booking-section-heading > small {
+  .booking-section-heading>small {
     text-align: left;
   }
 
@@ -1178,7 +1177,7 @@
   color: #a47bb9;
 }
 
-.booking-stat-card > strong {
+.booking-stat-card>strong {
   display: block;
   padding: 6px 7px;
   font-size: 17px;
@@ -1235,7 +1234,7 @@
   letter-spacing: .4px;
 }
 
-.booking-section-heading > small {
+.booking-section-heading>small {
   color: #999;
   font-size: 9px;
   text-align: right;
@@ -1310,7 +1309,7 @@
   font-weight: 700;
 }
 
-.customer-info > strong {
+.customer-info>strong {
   font-size: 12px;
   font-weight: 650;
 }
@@ -1638,7 +1637,7 @@
   font-size: 10px;
 }
 
-.next-call-top > small {
+.next-call-top>small {
   color: #ccc;
   font-size: 10px;
 }
@@ -1663,7 +1662,7 @@
   font-weight: 600;
 }
 
-.next-call-person > div {
+.next-call-person>div {
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -1689,7 +1688,7 @@
   text-align: center;
 }
 
-.next-call-card > p {
+.next-call-card>p {
   margin: 10px 0 0;
   color: #bdbdc5;
   font-size: 10px;
@@ -1742,11 +1741,11 @@
   background: #fff;
 }
 
-.brand-opportunities-card > span {
+.brand-opportunities-card>span {
   font-size: 17px;
 }
 
-.brand-opportunities-card > div {
+.brand-opportunities-card>div {
   flex: 1;
   min-width: 0;
 }
@@ -1826,8 +1825,8 @@
   border-bottom: 1px solid #eee;
 }
 
-.modal-customer > div,
-.confirmation-person > div {
+.modal-customer>div,
+.confirmation-person>div {
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1851,7 +1850,7 @@
   margin: 20px 0;
 }
 
-.modal-detail-list > div {
+.modal-detail-list>div {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -1937,7 +1936,7 @@
   font-size: 21px;
 }
 
-.call-lobby > p {
+.call-lobby>p {
   color: #888;
   font-size: 11px;
 }
@@ -1961,7 +1960,7 @@
   gap: 10px;
 }
 
-.camera-placeholder > span {
+.camera-placeholder>span {
   width: 65px;
   height: 65px;
   display: grid;
@@ -2067,7 +2066,7 @@
   font-size: 11px;
 }
 
-.live-call-header > button {
+.live-call-header>button {
   border: 0;
   background: transparent;
   color: #fff;
@@ -2140,7 +2139,7 @@
   background: #fafafa;
 }
 
-.call-test-controls > div:first-child {
+.call-test-controls>div:first-child {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -2255,7 +2254,7 @@
     flex-wrap: wrap;
   }
 
-  .booking-section-heading > small {
+  .booking-section-heading>small {
     text-align: left;
   }
 
@@ -2359,5 +2358,207 @@
   .join-confirmation-modal,
   .call-lobby {
     padding: 20px;
+  }
+}
+
+
+
+
+/* DECLINE SUCCESS TOAST */
+
+.decline-success-nudge {
+  position: fixed;
+  bottom: 22px;
+  left: calc(50% + 90px);
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 12px 17px;
+
+  background: #269765;
+  color: #ffffff;
+
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  animation: toastAppear 0.25s ease-out;
+}
+
+.decline-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+
+  border-radius: 50%;
+  /* background: rgba(255, 255, 255, 0.2); */
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.decline-success-nudge strong {
+  font-weight: 700;
+}
+
+.decline-success-message {
+  font-weight: 400;
+}
+
+.decline-undo-button {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-decoration: underline;
+  cursor: pointer;
+
+  padding: 0 2px;
+}
+
+.decline-nudge-close {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+
+  font-size: 17px;
+  line-height: 1;
+
+  cursor: pointer;
+  padding: 0 0 0 3px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+  .decline-success-nudge {
+    left: 50%;
+    bottom: 15px;
+
+    width: calc(100% - 30px);
+    box-sizing: border-box;
+
+    white-space: nowrap;
+    gap: 5px;
+
+    font-size: 10px;
+    padding: 12px 9px;
+  }
+
+  .decline-undo-button {
+    font-size: 10px;
+  }
+}
+
+
+/* =========================================
+   CANCEL ALL UPCOMING CALLS TOAST
+========================================= */
+.confirm-cancel-all-button {
+  background: #dc3545;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 8px;
+  min-height: 30px;
+  padding: 6px 13px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all .2s;
+}
+
+.cancel-all-toast {
+  position: fixed;
+  bottom: 22px;
+  left: calc(50% + 90px);
+  transform: translateX(-50%);
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 12px 17px;
+
+  background: #dc3545;
+  color: #ffffff;
+
+  border-radius: 9px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
+
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+
+  animation: cancelToastAppear 0.25s ease-out;
+}
+
+.cancel-all-toast-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cancel-all-toast strong {
+  font-weight: 700;
+}
+
+.cancel-all-toast-close {
+  margin-left: 5px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  color: #ffffff;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+@keyframes cancelToastAppear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 650px) {
+  .cancel-all-toast {
+    left: 50%;
+    bottom: 15px;
+    width: calc(100% - 30px);
+
+    white-space: normal;
+    flex-wrap: wrap;
+    text-align: center;
   }
 }

@@ -1,13 +1,14 @@
 
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import "./managebookings.css";
 import { useCall } from "@/components/bookings/call-notice/CallProvider";
 import BookingDetailsDrawer, {
   BookingDetails,
 } from "@/components/bookings/manage-bookings/BookingDetailsDrawer";
+
 
 type Booking = {
   id: number;
@@ -21,7 +22,7 @@ type Booking = {
   avatar: string;
   status: "pending" | "upcoming";
 
-    // New drawer properties
+  // New drawer properties
   fanSince?: string;
   previousBookings?: number;
   responseDeadline?: string;
@@ -111,6 +112,7 @@ const stats = [
 export default function ManageBookings() {
   const router = useRouter();
 
+
   const {
     call,
     phase,
@@ -165,12 +167,107 @@ export default function ManageBookings() {
     setSelectedBooking(null);
   };
 
-  const declineBooking = (id: number) => {
+
+  const [declinedBooking, setDeclinedBooking] = useState<{
+    booking: Booking;
+    index: number;
+  } | null>(null);
+
+  const [showDeclineNudge, setShowDeclineNudge] = useState(false);
+  useEffect(() => {
+    if (!showDeclineNudge) return;
+
+    const timer = setTimeout(() => {
+      setShowDeclineNudge(false);
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [showDeclineNudge]);
+
+  const [showCancelAllToast, setShowCancelAllToast] = useState(false);
+  const [cancelAllModalOpen, setCancelAllModalOpen] = useState(false);
+  // const [showCancelToast, setShowCancelToast] = useState(false);
+  useEffect(() => {
+    if (!showCancelAllToast) return;
+
+    const timer = window.setTimeout(() => {
+      setShowCancelAllToast(false);
+    }, 5000);
+
+    return () => window.clearTimeout(timer);
+  }, [showCancelAllToast]);
+  const cancelAllUpcomingCalls = () => {
+    // Remove only upcoming bookings.
+    // Pending requests will remain unchanged.
     setBookings((previous) =>
-      previous.filter((booking) => booking.id !== id)
+      previous.filter((booking) => booking.status !== "upcoming")
     );
 
+    // Close any open menu or booking details.
     setSelectedBooking(null);
+    setMenuId(null);
+
+    // Display the red toast.
+    setShowCancelAllToast(true);
+  };
+
+
+  const [declineTarget, setDeclineTarget] =
+    useState<Booking | null>(null);
+
+  const declineBooking = (id: number) => {
+    const index = bookings.findIndex(
+      (booking) => booking.id === id
+    );
+
+    if (index === -1) return;
+
+    const booking = bookings[index];
+
+    // Save booking for Undo
+    setDeclinedBooking({
+      booking,
+      index,
+    });
+
+    // Remove from pending/upcoming list
+    setBookings((previous) =>
+      previous.filter((item) => item.id !== id)
+    );
+
+    // Close details drawer
+    setSelectedBooking(null);
+
+    // Show success notification
+    setShowDeclineNudge(true);
+  };
+
+  const undoDecline = () => {
+    if (!declinedBooking) return;
+
+    setBookings((previous) => {
+      // Prevent duplicate restoration
+      if (
+        previous.some(
+          (item) => item.id === declinedBooking.booking.id
+        )
+      ) {
+        return previous;
+      }
+
+      const updated = [...previous];
+
+      updated.splice(
+        declinedBooking.index,
+        0,
+        declinedBooking.booking
+      );
+
+      return updated;
+    });
+
+    setDeclinedBooking(null);
+    setShowDeclineNudge(false);
   };
 
   const removeBooking = (id: number) => {
@@ -327,11 +424,17 @@ export default function ManageBookings() {
                           ◷ Respond in {booking.id === 1 ? "22h" : "40h"}
                         </span>
 
-                        <button
+                        {/* <button
                           className="decline-button"
                           onClick={() =>
                             declineBooking(booking.id)
                           }
+                        >
+                          Decline
+                        </button> */}
+                        <button
+                          className="decline-button"
+                          onClick={() => setDeclineTarget(booking)}
                         >
                           Decline
                         </button>
@@ -507,6 +610,16 @@ export default function ManageBookings() {
           {/* RIGHT COLUMN */}
 
           <aside className="booking-right-column">
+
+            <button
+              className="confirm-cancel-all-button"
+              onClick={() => {
+                cancelAllUpcomingCalls();
+                setCancelAllModalOpen(false);
+              }}
+            >
+              Cancel all upcoming calls
+            </button>
 
             {/* NEXT CALL / LIVE CARD */}
 
@@ -924,12 +1037,86 @@ export default function ManageBookings() {
           </div>
         </div>
       )}
+
+      {declineTarget && (
+        <BookingDetailsDrawer
+          booking={declineTarget}
+          onClose={() => setDeclineTarget(null)}
+          onAccept={(id) => {
+            acceptBooking(id);
+            setDeclineTarget(null);
+          }}
+          onDecline={(id) => {
+            declineBooking(id);
+            setDeclineTarget(null);
+          }}
+          openDeclineModal={true}
+        />
+      )}
+
+
       <BookingDetailsDrawer
         booking={selectedBooking}
         onClose={() => setSelectedBooking(null)}
         onAccept={acceptBooking}
         onDecline={declineBooking}
       />
+      {showDeclineNudge && declinedBooking && (
+        <div className="decline-success-nudge">
+
+          <span className="decline-success-icon">
+            ✓
+          </span>
+
+          <strong>Request declined · </strong>
+
+          <span className="decline-success-message">
+            {declinedBooking.booking.name.split(" ")[0]} is refunded{" "}
+            {declinedBooking.booking.price}
+          </span>
+
+          <button
+            className="decline-undo-button"
+            onClick={undoDecline}
+          >
+            Undo
+          </button>
+
+          {/* <button
+            className="decline-nudge-close"
+            onClick={() => setShowDeclineNudge(false)}
+            aria-label="Dismiss notification"
+          >
+            ×
+          </button> */}
+
+        </div>
+      )}
+
+      {/* CANCEL ALL UPCOMING CALLS TOAST */}
+
+      {showCancelAllToast && (
+        <div
+          className="cancel-all-toast"
+          role="status"
+          aria-live="polite"
+        >
+          {/* <span className="cancel-all-toast-icon">!</span> */}
+
+          {/* <strong>All upcoming calls cancelled.</strong> */}
+
+          <span>Cancel all upcoming calls</span>
+
+          {/* <button
+            className="cancel-all-toast-close"
+            onClick={() => setShowCancelAllToast(false)}
+            aria-label="Dismiss notification"
+          >
+            ×
+          </button> */}
+        </div>
+      )}
+
     </div>
   );
 }
