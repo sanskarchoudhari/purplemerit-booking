@@ -1,5 +1,9 @@
 
-export default function HeroSection() {
+interface HeroSectionProps {
+  onOpenAuth: () => void;
+}
+
+export default function HeroSection({ onOpenAuth }: HeroSectionProps) {
   return (
     <main className="hero-section">
       <div className="hero-content">
@@ -19,9 +23,13 @@ export default function HeroSection() {
         </p>
 
         <div className="hero-buttons" id="get-started">
-          <a href="/booking" className="btn btn-primary">
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={onOpenAuth}
+          >
             Get Started
-          </a>
+          </button>
 
           <a href="#image-preview" className="btn btn-secondary">
             Learn More

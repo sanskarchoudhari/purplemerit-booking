@@ -22,7 +22,7 @@ export default function LandingPage() {
     <div className="landing-page">
       <Navbar onOpenAuth={openAuth} />
 
-      <HeroSection />
+      <HeroSection onOpenAuth={openAuth} />
 
       <AuthModal
         isOpen={isAuthOpen}
