@@ -3,6 +3,7 @@
 
 import "./auth.css";
 import PhotoCropper from "./PhotoCropper";
+import { useRouter } from "next/navigation";
 
 import {
     useEffect,
@@ -36,12 +37,16 @@ export default function AuthModal({
     isOpen,
     onClose,
 }: AuthModalProps) {
+    const router = useRouter();
 
     // =====================================
     // AUTHENTICATION STATES
     // =====================================
 
     const [step, setStep] = useState<AuthStep>("email");
+    const isWelcomeStep = step === "email" || step === "mobile";
+    const isCompactPasswordStep =
+        step === "create-password" || step === "login-password";
 
     const [profilePreviousStep, setProfilePreviousStep] =
         useState<AuthStep>("email");
@@ -333,6 +338,7 @@ export default function AuthModal({
 
         // Existing user login success
         closeModal();
+        router.push("/dashboard/bookings");
     };
 
     // =====================================
@@ -684,7 +690,15 @@ export default function AuthModal({
 
     return (
         <div
-            className="auth-overlay"
+            className={`auth-overlay ${
+                isWelcomeStep ? "auth-overlay-welcome" : ""
+            } ${step === "mobile" ? "auth-overlay-mobile" : ""} ${
+                isCompactPasswordStep || step === "profile" || step === "otp"
+                    ? "auth-overlay-refined"
+                    : ""
+            } ${isCompactPasswordStep ? "auth-overlay-password" : ""} ${
+                step === "profile" ? "auth-overlay-profile" : ""
+            }`}
             onMouseDown={(event) => {
                 if (event.target === event.currentTarget) {
                     closeModal();
@@ -692,17 +706,23 @@ export default function AuthModal({
             }}
         >
             <section
-                className="auth-modal"
+                className={`auth-modal ${
+                    isWelcomeStep ? "auth-modal-welcome" : ""
+                } ${
+                    isCompactPasswordStep ? "auth-modal-compact" : ""
+                } ${
+                    isCompactPasswordStep ? "auth-modal-password" : ""
+                } ${step === "profile" ? "auth-modal-profile" : ""} ${
+                    step === "otp" ? "auth-modal-otp" : ""
+                }`}
                 role="dialog"
                 aria-modal="true"
                 aria-label="Creators.app authentication"
             >
 
-                {/* BACK BUTTON
-                    Hidden on Email and Complete Profile screens
-                */}
+                {/* Hidden on welcome and profile screens */}
 
-                {!["email", "profile"].includes(step) && (
+                {!["email", "mobile", "profile"].includes(step) && (
                     <button
                         type="button"
                         className="auth-back"
@@ -736,42 +756,70 @@ export default function AuthModal({
                     ×
                 </button>
 
-                <div className="auth-content">
+                <div
+                    className={[
+                        "auth-content",
+                        isWelcomeStep ? "auth-welcome-content" : "",
+                        isCompactPasswordStep ? "auth-compact-content" : "",
+                        isCompactPasswordStep ? "auth-password-content" : "",
+                        step === "profile" ? "auth-profile-content" : "",
+                    ].filter(Boolean).join(" ")}
+                >
 
                     {/* =================================
                         EMAIL SCREEN
                     ================================= */}
 
                     {step === "email" && (
-                        <>
-                            <div className="auth-brand">
-                                <span className="brand-mark">C</span>
-                                <span>Creators.app</span>
-                            </div>
+                        <div className="auth-welcome-screen">
+                            <header className="auth-welcome-header">
+                                <span
+                                    className="auth-welcome-mark"
+                                    aria-hidden="true"
+                                />
+                                <h1>Welcome to Creators.app</h1>
+                                <p className="auth-subtitle">
+                                    Please sign in or sign up below.
+                                </p>
+                            </header>
 
-                            <h2>Email</h2>
-
-                            <h1>Welcome to Creators.app</h1>
-
-                            <p className="auth-subtitle">
-                                Please sign in or sign up below.
-                            </p>
-
-                            <button
-                                type="button"
-                                className="auth-switch"
-                                onClick={() => {
-                                    resetErrors();
-                                    setStep("mobile");
-                                }}
+                            <form
+                                className="auth-welcome-form"
+                                onSubmit={handleEmailContinue}
                             >
-                                <span>▯</span> Use Mobile Number
-                            </button>
-
-                            <form onSubmit={handleEmailContinue}>
-                                <label htmlFor="auth-email">
-                                    Email
-                                </label>
+                                <div className="auth-welcome-label-row">
+                                    <label htmlFor="auth-email">
+                                        Email
+                                    </label>
+                                    <button
+                                        type="button"
+                                        className="auth-welcome-mobile"
+                                        onClick={() => {
+                                            resetErrors();
+                                            setStep("mobile");
+                                        }}
+                                    >
+                                        <svg
+                                            width="14"
+                                            height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.8"
+                                            aria-hidden="true"
+                                        >
+                                            <rect
+                                                x="6"
+                                                y="2"
+                                                width="12"
+                                                height="20"
+                                                rx="2"
+                                            />
+                                            <path d="M10 18h4" />
+                                        </svg>
+                                        Use Mobile Number
+                                    </button>
+                                </div>
 
                                 <input
                                     id="auth-email"
@@ -799,60 +847,54 @@ export default function AuthModal({
                                 </button>
                             </form>
 
-                            <div className="auth-divider">
-                                <span>OR</span>
+                            <div className="auth-welcome-social">
+                                <button
+                                    type="button"
+                                    className="social-button"
+                                >
+                                    <svg
+                                        viewBox="0 0 48 48"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            fill="#4285F4"
+                                            d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.1v5h6.6c3.9-3.6 6.1-8.8 6.1-14.8Z"
+                                        />
+                                        <path
+                                            fill="#34A853"
+                                            d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.1A20 20 0 0 0 24 44Z"
+                                        />
+                                        <path
+                                            fill="#FBBC05"
+                                            d="M12.6 27.8a12 12 0 0 1 0-7.6v-5.1H5.8a20 20 0 0 0 0 17.8l6.8-5.1Z"
+                                        />
+                                        <path
+                                            fill="#EA4335"
+                                            d="M24 11.8c3 0 5.6 1 7.7 3l5.8-5.8A19.3 19.3 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.1C14.2 15.4 18.7 11.8 24 11.8Z"
+                                        />
+                                    </svg>
+
+                                    Sign in with Google
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="social-button"
+                                >
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        aria-hidden="true"
+                                    >
+                                        <path
+                                            fill="currentColor"
+                                            d="M16.37 12.32c.02 2.28 2 3.04 2.02 3.05-.02.05-.32 1.1-1.05 2.18-.63.94-1.29 1.87-2.32 1.89-1.01.02-1.34-.61-2.5-.61-1.17 0-1.53.59-2.48.63-.99.04-1.74-1.01-2.37-1.94-1.29-1.89-2.27-5.34-.95-7.67.65-1.15 1.82-1.88 3.08-1.9.96-.02 1.86.67 2.5.67.63 0 1.81-.83 3.05-.71.52.02 1.99.21 2.93 1.59-.08.05-1.75 1.02-1.91 2.82ZM14.37 5.94c.52-.63.87-1.5.77-2.38-.75.03-1.65.5-2.19 1.13-.48.55-.9 1.43-.79 2.28.84.07 1.69-.42 2.21-1.03Z"
+                                        />
+                                    </svg>
+
+                                    Sign in with Apple
+                                </button>
                             </div>
-
-                            {/* GOOGLE LOGIN */}
-
-                            <button
-                                type="button"
-                                className="social-button"
-                            >
-                                <svg
-                                    viewBox="0 0 48 48"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        fill="#4285F4"
-                                        d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.1v5h6.6c3.9-3.6 6.1-8.8 6.1-14.8Z"
-                                    />
-                                    <path
-                                        fill="#34A853"
-                                        d="M24 44c5.5 0 10.1-1.8 13.5-4.8l-6.6-5c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.1A20 20 0 0 0 24 44Z"
-                                    />
-                                    <path
-                                        fill="#FBBC05"
-                                        d="M12.6 27.8a12 12 0 0 1 0-7.6v-5.1H5.8a20 20 0 0 0 0 17.8l6.8-5.1Z"
-                                    />
-                                    <path
-                                        fill="#EA4335"
-                                        d="M24 11.8c3 0 5.6 1 7.7 3l5.8-5.8A19.3 19.3 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.1C14.2 15.4 18.7 11.8 24 11.8Z"
-                                    />
-                                </svg>
-
-                                Sign in with Google
-                            </button>
-
-                            {/* APPLE LOGIN */}
-
-                            <button
-                                type="button"
-                                className="social-button"
-                            >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    aria-hidden="true"
-                                >
-                                    <path
-                                        fill="currentColor"
-                                        d="M16.37 12.32c.02 2.28 2 3.04 2.02 3.05-.02.05-.32 1.1-1.05 2.18-.63.94-1.29 1.87-2.32 1.89-1.01.02-1.34-.61-2.5-.61-1.17 0-1.53.59-2.48.63-.99.04-1.74-1.01-2.37-1.94-1.29-1.89-2.27-5.34-.95-7.67.65-1.15 1.82-1.88 3.08-1.9.96-.02 1.86.67 2.5.67.63 0 1.81-.83 3.05-.71.52.02 1.99.21 2.93 1.59-.08.05-1.75 1.02-1.91 2.82ZM14.37 5.94c.52-.63.87-1.5.77-2.38-.75.03-1.65.5-2.19 1.13-.48.55-.9 1.43-.79 2.28.84.07 1.69-.42 2.21-1.03Z"
-                                    />
-                                </svg>
-
-                                Sign in with Apple
-                            </button>
-                        </>
+                        </div>
                     )}
 
                     {/* =================================
@@ -861,8 +903,6 @@ export default function AuthModal({
 
                     {step === "create-password" && (
                         <>
-                            <h2>Create a password</h2>
-
                             <div className="email-summary">
                                 <span>{email}</span>
 
@@ -881,13 +921,10 @@ export default function AuthModal({
                             </p>
 
                             <form onSubmit={handlePasswordSubmit}>
-                                <label htmlFor="create-password">
-                                    Create a password
-                                </label>
-
                                 <div className="password-field">
                                     <input
                                         id="create-password"
+                                        aria-label="Create a password"
                                         type={
                                             showPassword ? "text" : "password"
                                         }
@@ -902,11 +939,28 @@ export default function AuthModal({
 
                                     <button
                                         type="button"
+                                        aria-label={
+                                            showPassword
+                                                ? "Hide password"
+                                                : "Show password"
+                                        }
                                         onClick={() =>
                                             setShowPassword(!showPassword)
                                         }
                                     >
-                                        {showPassword ? "Hide" : "Show"}
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
+                                            <circle cx="12" cy="12" r="2.5" />
+                                            {showPassword && (
+                                                <path d="m3 3 18 18" />
+                                            )}
+                                        </svg>
                                     </button>
                                 </div>
 
@@ -937,8 +991,6 @@ export default function AuthModal({
 
                     {step === "login-password" && (
                         <>
-                            <h2>Enter your password</h2>
-
                             <div className="email-summary">
                                 <span>{email}</span>
 
@@ -953,17 +1005,14 @@ export default function AuthModal({
                             <h1>Enter your password</h1>
 
                             <p className="auth-subtitle">
-                                Welcome back! Enter your password to continue.
+                                Welcome back! Enter your password to continue. Creator@123
                             </p>
 
                             <form onSubmit={handlePasswordSubmit}>
-                                <label htmlFor="login-password">
-                                    Password
-                                </label>
-
                                 <div className="password-field">
                                     <input
                                         id="login-password"
+                                        aria-label="Password"
                                         type={
                                             showPassword ? "text" : "password"
                                         }
@@ -978,11 +1027,28 @@ export default function AuthModal({
 
                                     <button
                                         type="button"
+                                        aria-label={
+                                            showPassword
+                                                ? "Hide password"
+                                                : "Show password"
+                                        }
                                         onClick={() =>
                                             setShowPassword(!showPassword)
                                         }
                                     >
-                                        {showPassword ? "Hide" : "Show"}
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.7"
+                                            aria-hidden="true"
+                                        >
+                                            <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
+                                            <circle cx="12" cy="12" r="2.5" />
+                                            {showPassword && (
+                                                <path d="m3 3 18 18" />
+                                            )}
+                                        </svg>
                                     </button>
                                 </div>
 
@@ -991,7 +1057,7 @@ export default function AuthModal({
                                         <span>!</span> {passwordError}
                                     </p>
                                 )}
-
+        
                                 <button
                                     type="button"
                                     className="forgot-password-link"
@@ -1003,6 +1069,7 @@ export default function AuthModal({
                                 <button
                                     className="auth-primary"
                                     type="submit"
+                                    disabled={!password}
                                 >
                                     Log In
                                 </button>
@@ -1092,38 +1159,64 @@ export default function AuthModal({
                     ================================= */}
 
                     {step === "mobile" && (
-                        <>
-                            <h2>Mobile number</h2>
+                        <div className="auth-welcome-screen auth-mobile-screen">
+                            <header className="auth-welcome-header">
+                                <span
+                                    className="auth-welcome-mark"
+                                    aria-hidden="true"
+                                />
+                                <h1>Welcome to Creators.app</h1>
+                                <p className="auth-subtitle">
+                                    Please sign in or sign up below.
+                                </p>
+                            </header>
 
-                            <h1>Welcome to Creators.app</h1>
-
-                            <p className="auth-subtitle">
-                                Please sign in or sign up below.
-                            </p>
-
-                            <button
-                                type="button"
-                                className="auth-switch"
-                                onClick={() => {
-                                    resetErrors();
-                                    setStep("email");
-                                }}
+                            <form
+                                className="auth-welcome-form"
+                                onSubmit={handleMobileSubmit}
                             >
-                                <span>✉</span> Use Email
-                            </button>
+                                <div className="auth-welcome-label-row">
+                                    <label htmlFor="mobile-number">
+                                        Mobile number
+                                    </label>
+                                    <button
+                                        type="button"
+                                        className="auth-welcome-mobile"
+                                        onClick={() => {
+                                            resetErrors();
+                                            setStep("email");
+                                        }}
+                                    >
+                                        <svg
+                                            width="14"
+                                            height="14"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="1.8"
+                                            aria-hidden="true"
+                                        >
+                                            <rect
+                                                x="3"
+                                                y="5"
+                                                width="18"
+                                                height="14"
+                                                rx="2"
+                                            />
+                                            <path d="m3 7 9 6 9-6" />
+                                        </svg>
+                                        Use Email
+                                    </button>
+                                </div>
 
-                            <form onSubmit={handleMobileSubmit}>
-                                <label htmlFor="mobile-number">
-                                    Mobile number
-                                </label>
-
-                                <div className="phone-field">
-                                    <span>🇮🇳 +91</span>
-
+                                <div className="phone-field auth-welcome-phone-field">
+                                    <span>+91</span>
                                     <input
                                         id="mobile-number"
                                         type="tel"
-                                        placeholder="00000 00000"
+                                        inputMode="numeric"
+                                        autoComplete="tel-national"
+                                        placeholder="98765 43210"
                                         value={mobile}
                                         maxLength={10}
                                         onChange={(e) => {
@@ -1151,7 +1244,7 @@ export default function AuthModal({
                                     Send Code
                                 </button>
                             </form>
-                        </>
+                        </div>
                     )}
 
                     {/* =================================
@@ -1162,7 +1255,7 @@ export default function AuthModal({
                         <>
                             <h2>Enter verification code</h2>
 
-                            <h1>Enter verification code</h1>
+                            {/* <h1>Enter verification code</h1> */}
 
                             <p className="auth-subtitle">
                                 We sent a 6-digit code to +91 {mobile}.
@@ -1251,6 +1344,7 @@ export default function AuthModal({
                                     <label
                                         className="avatar-upload"
                                         htmlFor="profile-photo"
+                                        aria-label="Upload profile photo"
                                     >
                                         {photoPreview ? (
                                             <img
@@ -1258,11 +1352,20 @@ export default function AuthModal({
                                                 alt="Profile preview"
                                             />
                                         ) : (
-                                            <>
-                                                <span>Do</span>
-                                                <strong>+</strong>
-                                            </>
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                strokeWidth="1.8"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                aria-hidden="true"
+                                            >
+                                                <circle cx="12" cy="8" r="3" />
+                                                <path d="M5 20v-1a7 7 0 0 1 14 0v1" />
+                                            </svg>
                                         )}
+                                        <strong aria-hidden="true">+</strong>
                                     </label>
 
                                     <input

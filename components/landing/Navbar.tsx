@@ -20,7 +20,7 @@ export default function Navbar({ onOpenAuth }: NavbarProps) {
   return (
     <header className="navbar">
       <a href="/" className="navbar-logo" aria-label="Home">
-        <span />
+        PurpleMerit
       </a>
 
       <button

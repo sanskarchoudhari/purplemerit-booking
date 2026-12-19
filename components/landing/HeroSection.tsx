@@ -29,8 +29,14 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="hero-image" id="image-preview">
+      {/* <div className="hero-image" id="image-preview">
         <span>IMAGE PLACEHOLDER</span>
+      </div> */}
+      <div className="hero-image">
+        <img
+          src="/images/Hero-Get-Booked.png"
+          alt="Purplemerit creator booking platform"
+        />
       </div>
     </main>
   );
