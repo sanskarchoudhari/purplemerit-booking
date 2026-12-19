@@ -1,0 +1,235 @@
+
+.booking-drawer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.24);
+  display: flex;
+  justify-content: flex-end;
+  animation: drawerFadeIn 0.2s ease;
+}
+
+.booking-details-drawer {
+  width: 370px;
+  max-width: 100%;
+  height: 100%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  box-shadow: -8px 0 30px rgba(0, 0, 0, 0.08);
+  animation: drawerSlideIn 0.25s ease;
+  overflow-y: auto;
+}
+
+.drawer-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.drawer-customer-avatar {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 50%;
+  background: #f1f1f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.drawer-customer-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.drawer-customer-info h2 {
+  font-size: 15px;
+  font-weight: 650;
+  margin: 0 0 4px;
+  color: #171717;
+}
+
+.drawer-customer-info p {
+  font-size: 11px;
+  color: #777;
+  margin: 0 0 8px;
+}
+
+.drawer-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.first-time-badge,
+.drawer-deadline {
+  padding: 4px 7px;
+  border-radius: 20px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.first-time-badge {
+  background: #f3f3f3;
+  color: #555;
+}
+
+.drawer-deadline {
+  background: #fff5e6;
+  color: #b47a24;
+}
+
+.drawer-close {
+  border: none;
+  background: transparent;
+  color: #777;
+  font-size: 23px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.drawer-divider {
+  height: 1px;
+  background: #ededed;
+  margin: 20px 0;
+}
+
+.drawer-information {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.drawer-info-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.drawer-info-icon {
+  width: 22px;
+  height: 22px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #555;
+}
+
+.drawer-info-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.drawer-info-item small {
+  font-size: 10px;
+  color: #888;
+}
+
+.drawer-info-item strong {
+  font-size: 12px;
+  color: #222;
+  font-weight: 600;
+}
+
+.drawer-info-item .drawer-extra {
+  font-size: 10px;
+  line-height: 1.5;
+  color: #888;
+}
+
+.drawer-message {
+  margin-top: 22px;
+  padding: 13px;
+  background: #f5f6f8;
+  border-radius: 12px;
+}
+
+.drawer-message small {
+  font-size: 10px;
+  color: #777;
+}
+
+.drawer-message p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #333;
+  margin: 7px 0 0;
+}
+
+.drawer-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  position: sticky;
+  bottom: -20px;
+  background: #fff;
+  padding-bottom: 4px;
+}
+
+.drawer-footer button {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.drawer-decline-button {
+  border: 1px solid #e3a0a0;
+  color: #c94d4d;
+  background: white;
+}
+
+.drawer-accept-button {
+  border: 1px solid #171717;
+  background: #171717;
+  color: white;
+}
+
+.drawer-done-button {
+  border: 1px solid #ddd;
+  background: white;
+  color: #222;
+}
+
+.drawer-footer button:hover {
+  opacity: 0.85;
+}
+
+@keyframes drawerFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .booking-details-drawer {
+    width: 100%;
+    padding: 18px;
+  }
+}
